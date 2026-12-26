@@ -53,9 +53,6 @@ tbody tr{transition:background .2s}tbody tr:hover{background:#22221f}
 /* playful parts */
 #mic{cursor:grab;touch-action:pan-y}#mic:active{cursor:grabbing}
 #morph{display:inline-block;cursor:pointer;white-space:nowrap;text-align:center}#morph b{display:inline-block;font-weight:inherit;transform-origin:50% 60%}
-section{position:relative}.str{position:absolute;left:50%;top:0;width:100vw;margin-left:-50vw;height:110px;touch-action:pan-y;cursor:pointer}
-.pad{position:relative;margin-top:36px;height:440px;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:radial-gradient(60% 80% at 50% 50%,#22221f,#191917)}.pad canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;outline-offset:-4px}.pad canvas:active{cursor:grabbing}.pad span{position:absolute;color:var(--dim);font-size:17px;font-weight:600;pointer-events:none}
-.pad span:nth-of-type(1){left:22px;top:50%;transform:translateY(-50%)}.pad span:nth-of-type(2){right:22px;top:50%;transform:translateY(-50%)}.pad span:nth-of-type(3){top:18px;left:0;right:0;text-align:center}.pad span:nth-of-type(4){bottom:18px;left:0;right:0;text-align:center}
 .fx{display:flex;flex-wrap:wrap;gap:.12em .7em;margin-top:34px;font-size:clamp(30px,5.6vw,60px);font-weight:650;letter-spacing:-.02em;line-height:1.25}.fx button{all:unset;cursor:pointer;color:#64645f;transition:color .35s;white-space:nowrap;position:relative}.fx button:focus-visible{outline:3px solid var(--ink);outline-offset:6px;border-radius:6px}.fx button.go{color:var(--ink)}.fx i{display:inline-block;font-style:normal;white-space:pre}
 .fx .go i{animation:1.5s calc(var(--i)*55ms) both}
 .fx .deep.go i{animation-name:deep}@keyframes deep{30%,70%{transform:translateY(.12em) scale(1.12,1.32);font-weight:800}}
@@ -72,8 +69,7 @@ section{position:relative}.str{position:absolute;left:50%;top:0;width:100vw;marg
 .fx .cath.go i{animation-name:cath}@keyframes cath{45%,60%{transform:scaleY(1.75) translateY(-.12em);text-shadow:0 0 .5em #f4f2ebaa}}
 .fx .tape.go i{animation-name:tape}@keyframes tape{20%{transform:translateX(.18em) skewX(-14deg)}45%{transform:translateX(-.14em) skewX(12deg)}70%{transform:translateX(.08em) skewX(-6deg)}}
 .fx .monster.go i{animation-name:monster}@keyframes monster{25%{transform:scale(1.3) rotate(calc((var(--i) - 3)*7deg)) translateY(.1em)}50%{transform:scale(1.2,1.5) rotate(calc((3 - var(--i))*6deg))}}
-@media(max-width:760px){.pad{height:380px}.pad span{font-size:15px}.str{height:86px}}
-@media(prefers-reduced-motion:reduce){.str{display:none}.fx .go i{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.fx .go i{animation:none!important}}
 .chart{gap:40px}.grp{display:grid;gap:12px}.grp h3{margin-bottom:4px}.grp small{font-weight:400;font-size:15px;color:var(--dim);margin-left:.5em}.row{grid-template-columns:110px 1fr 70px}.row.slow.hit b,.row.slow b{color:var(--dim)}
 .hear{margin-top:34px;gap:12px}.hear p{flex-basis:100%}.hear .ghost{font-weight:400}.hear b{font-weight:600;margin-left:.3em}
 .stage{height:480px}#mic,.stage canvas{top:72px}.stage canvas{height:calc(100% - 72px)}
