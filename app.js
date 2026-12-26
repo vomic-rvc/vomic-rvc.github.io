@@ -70,8 +70,8 @@ function drop(){if(still||pond)return;const vw=innerWidth,vh=innerHeight,m=()=>{
   pond.t=a;pond.R=V*a;pond.k=1-smooth(cl((a-END+.8)/.8));
   for(const{e,x,y}of items){const[p,q,v]=wave(x,y);e.style.translate=`${p.toFixed(2)}px ${q.toFixed(2)}px`;e.style.rotate=`${(v*.16*(x<0?-1:1)).toFixed(2)}deg`;e.style.scale=(1+v*.006).toFixed(4)}
   const[g]=fit(c),[ox,oy]=m();
-  const lap=vw<700?46:68;for(let i=0;i<7;i++){const R=pond.R-i*lap;if(R<=4)continue;const h=Math.min(innerHeight*.9,micEl.clientHeight*.55+R*.95),bow=h*.075,o=Math.exp(-i*.36)*(1-cl(R/far))**.5*cl(R/50);if(o<.01)continue;const f=g.createLinearGradient(0,oy-h/2,0,oy+h/2);f.addColorStop(0,'#f4f2eb00');f.addColorStop(.3,'#f4f2eb');f.addColorStop(.7,'#f4f2eb');f.addColorStop(1,'#f4f2eb00');g.strokeStyle=f;
-   for(const q of[-1,1])for(const[w,k]of[[26,.05],[11,.1],[i?1.6:2.8,.85]]){const x=ox+q*R;g.lineWidth=w;g.globalAlpha=o*k;g.beginPath();g.moveTo(x-q*bow,oy-h/2);g.quadraticCurveTo(x+q*bow,oy,x-q*bow,oy+h/2);g.stroke()}}
+  const lap=vw<700?54:92;for(let i=0;i<4;i++){const R=pond.R-i*lap;if(R<=4)continue;const h=Math.min(innerHeight*.9,micEl.clientHeight*.55+R*.95),bow=h*.075,o=Math.exp(-i*.3)*(1-cl(R/far))**.5*cl(R/50);if(o<.01)continue;const f=g.createLinearGradient(0,oy-h/2,0,oy+h/2);f.addColorStop(0,'#f4f2eb00');f.addColorStop(.3,'#f4f2eb');f.addColorStop(.7,'#f4f2eb');f.addColorStop(1,'#f4f2eb00');g.strokeStyle=f;
+   for(const q of[-1,1])for(const[w,k]of[[34,.05],[17,.1],[vw<700?5:7-i*.6,.85]]){const x=ox+q*R;g.lineWidth=w;g.globalAlpha=o*k;g.beginPath();g.moveTo(x-q*bow,oy-h/2);g.quadraticCurveTo(x+q*bow,oy,x-q*bow,oy+h/2);g.stroke()}}
   requestAnimationFrame(step)};step()}
 
 // the button: one voice turns into another, word by word, as it is heard
