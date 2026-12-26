@@ -60,9 +60,9 @@ const VOS=[{"w":[["Okay,",0.1,0.42],["this",0.82,1.06],["is",1.06,1.22],["how",1
 const load=i=>bytes[i]||(bytes[i]=fetch(`voice${i+1}.mp3`).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(e=>{bytes[i]=null;throw e}));
 const quiet=()=>{if(!talk)return;const s=talk.src;talk=null;s.onended=null;try{s.stop()}catch{}go.textContent='Hear the voice change';go.setAttribute('aria-pressed','false');start=0;ate=spat=-1;st.classList.add('on')};
 go.addEventListener('pointerenter',()=>load(vi).catch(()=>{}));
-go.onclick=async()=>{if(talk){quiet();return}if(go.disabled)return;go.disabled=true;try{const a=audio(),b=await a.decodeAudioData((await load(vi)).slice(0)),s=a.createBufferSource();s.buffer=b;s.connect(a.destination);$('film').pause();flip=false;const at=a.currentTime+.35;s.start(at);VO=VOS[vi];line=[];VO.w.forEach(([w,a,b])=>[...(w+' ')].forEach((c,i)=>line.push({c,t:a+(b-a)*Math.min(1,i/w.length),g:a>VO.on})));st.classList.remove('on');talk={src:s,at,H:[],n:-1};vi=(vi+1)%VOS.length;load(vi).catch(()=>{});s.onended=quiet;go.textContent='Stop';go.setAttribute('aria-pressed','true')}catch{go.textContent='The sound could not be loaded'}go.disabled=false};
+go.onclick=async()=>{if(talk){quiet();return}if(go.disabled)return;go.disabled=true;try{const a=audio(),b=await a.decodeAudioData((await load(vi)).slice(0)),s=a.createBufferSource();s.buffer=b;s.connect(a.destination);$('film').pause();flip=false;const at=a.currentTime+.35;s.start(at);VO=VOS[vi];line=[];VO.w.forEach(([w,a,b])=>[...(w+' ')].forEach((c,i)=>line.push({c,t:a+(b-a)*Math.min(1,i/w.length),g:a>VO.on})));st.classList.remove('on');talk={src:s,at};vi=(vi+1)%VOS.length;load(vi).catch(()=>{});s.onended=quiet;go.textContent='Stop';go.setAttribute('aria-pressed','true')}catch{go.textContent='The sound could not be loaded'}go.disabled=false};
 $('film').addEventListener('play',quiet);
-function change(x,W,mh,t){const now=ac.currentTime-talk.at-(ac.outputLatency||0),cx=W/2,S=cl(mh*.125,27,44),floor=mh*.74,skip=mh*.17,base=floor-mh*.12,lv=+(VO.l[Math.floor(Math.max(0,now)*30)]||0)/9,since=now-VO.on;
+function change(x,W,mh,t){const now=ac.currentTime-talk.at-(ac.outputLatency||0),cx=W/2,S=cl(mh*.125,27,44),floor=mh*.74,skip=mh*.17,base=floor-mh*.115,lv=+(VO.l[Math.floor(Math.max(0,now)*30)]||0)/9,since=now-VO.on;
  const fm=MAN.replace('$',Math.round(S*.92)),fg=GIRL.replace('$',Math.round(S*1.12));if(talk.S!==S){talk.S=S;x.font=fm;for(const l of line)l.m=x.measureText(l.c).width+(l.c===' '?S*.1:0);x.font=fg;for(const l of line)l.o=l.g?x.measureText(l.c).width+(l.c===' '?S*.12:0):l.m}
  let head=line.length;for(let i=0;i<line.length;i++)if(line[i].t>now){const p=i?line[i-1].t:-.35;head=i-1+cl((now-p)/Math.max(.001,line[i].t-p));break}
  if(since>0&&!flip){flip=true;st.classList.add('on');g3.vy+=9}
@@ -74,10 +74,11 @@ function change(x,W,mh,t){const now=ac.currentTime-talk.at-(ac.outputLatency||0)
   const y=isGirl?base-Math.sin(t*.0042+X*.022)*mh*.05*(1-age*.3)-mh*.03:base+(X>cx?0:-Math.abs(Math.sin(X*.045))*mh*.035);x.translate(X,mix(mh*.36,y,smooth(near)));x.rotate(isGirl?Math.sin(t*.0042+X*.022+1.2)*.13:0);x.scale(mix(.3,1,near),mix(.3,1,near)*(isGirl?1:1+lv*.1*(1-age)));x.font=isGirl?fg:fm;x.fillText(l.c,0,0);x.restore();
   if(isGirl&&i%5===0&&X<cx-skip){const v=(t*.0006+i*.37)%1;x.globalAlpha=Math.sin(v*Math.PI)*.7;x.fillStyle=INK;const r=2.6*Math.sin(v*Math.PI)+.6,A=X+Math.sin(i)*8,B=y-S-v*mh*.16;x.beginPath();x.moveTo(A,B-r*2);x.quadraticCurveTo(A,B,A+r*2,B);x.quadraticCurveTo(A,B,A,B+r*2);x.quadraticCurveTo(A,B,A-r*2,B);x.quadraticCurveTo(A,B,A,B-r*2);x.fill();x.globalAlpha=1}};
  let X=cx+skip-(line[H]?line[H].m*part:0);for(let i=Math.max(0,H);i<line.length&&X<W+60;i++){const w=line[i].m;put(line[i],X+w/2,false,i);X+=w}
- X=cx-skip-(line[H]?line[H].o*part:0);for(let i=Math.min(H,line.length)-1;i>=0&&X>-60;i--){X-=line[i].o;put(line[i],X+line[i].o/2,line[i].g,i)}
- // what was heard runs along the floor, away from the microphone
- const f=Math.floor(now*60);while(talk.n<f){talk.n++;talk.H.unshift(lv*(since>0?-1:1));if(talk.H.length>400)talk.H.pop()}
- for(let i=0;skip+i*11<cx;i++)for(const s of[-1,1]){const A=cx+s*(skip+i*11),v=s<0?(talk.H[i*2]||0):0,g=v<0,b=Math.abs(v)*(g?.75+.25*Math.sin(i*.9+t*.004):.8+.2*Math.sin(i*2.3));x.fillStyle=g?INK:grey(cl(b*.7));x.globalAlpha=(.3+.7*cl(b*1.6))*(1-(skip+i*11)/cx)**.35;const h=5+b*mh*.17,w=g?3.5:6;x.beginPath();x.roundRect(A-w/2,floor+10,w,h,w/2);x.fill()}
+ const said=[];X=cx-skip-(line[H]?line[H].o*part:0);for(let i=Math.min(H,line.length)-1;i>=0&&X>-60;i--){X-=line[i].o;said.push([X,line[i]]);put(line[i],X+line[i].o/2,line[i].g,i)}
+ // every word carries its own sound underneath, up and down from one line
+ const loud=q=>+(VO.l[Math.max(0,Math.round(q*30))]||0)/9;let k=0;
+ for(let i=0;skip+i*11<cx;i++)for(const s of[-1,1]){const A=cx+s*(skip+i*11);let b=0,g=false;if(s<0){while(k<said.length&&said[k][0]>A)k++;if(k<said.length){const[x0,l]=said[k],e=l.t+Math.min(.12,Math.max(.03,(k?said[k-1][1].t:now)-l.t))*cl((A-x0)/l.o);b=Math.max(loud(e),.6*loud(e-.04),.6*loud(e+.04))*(.86+.14*Math.sin(i*1.7+t*.006));g=l.g}}
+  x.fillStyle=g?INK:grey(cl(b*.7));x.globalAlpha=(.3+.7*cl(b*1.6))*(1-(skip+i*11)/cx)**.35;const h=5+b*mh*.17,w=g?3.5:6;x.beginPath();x.roundRect(A-w/2,floor+2-h/2,w,h,w/2);x.fill()}
  x.globalAlpha=1;last+=((since>0?.45+.5*lv:.12+.4*lv)-last)*.2;pose(t,since>0&&since<.9?Math.cos(out(since/.9)*Math.PI*4):1)}
 live(st,hero);
 
