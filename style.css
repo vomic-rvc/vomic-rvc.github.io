@@ -52,7 +52,7 @@ tbody tr{transition:background .2s}tbody tr:hover{background:#22221f}
 @media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none}.js *{animation:none!important}}
 /* playful parts */
 #mic{cursor:grab;touch-action:pan-y}#mic:active{cursor:grabbing}
-#morph{display:inline-block;cursor:pointer;white-space:nowrap;text-align:center}#morph b{display:inline-block;line-height:0;font-weight:inherit;transform-origin:50% 60%}
+#morph{position:relative;display:inline-block;cursor:pointer;white-space:nowrap}.js #morph{animation:none}#morph b{display:inline-block;font-weight:inherit}#morph.on b{opacity:0}#morph i{position:absolute;left:0;top:0;width:100%;text-align:left;font-style:normal;visibility:hidden}#morph.on i{visibility:visible}#morph u{display:inline-block;width:0;height:0}#morph em{display:inline-block;transform-origin:50% 60%}
 .fx{display:flex;flex-wrap:wrap;gap:.12em .7em;margin-top:34px;font-size:clamp(30px,5.6vw,60px);font-weight:650;letter-spacing:-.02em;line-height:1.25}.fx button{all:unset;cursor:pointer;color:#64645f;transition:color .35s;white-space:nowrap;position:relative}.fx button:focus-visible{outline:3px solid var(--ink);outline-offset:6px;border-radius:6px}.fx button.go{color:var(--ink)}.fx i{display:inline-block;font-style:normal;white-space:pre}
 .fx .go i{animation:1.5s calc(var(--i)*55ms) both}
 .fx .deep.go i{animation-name:deep}@keyframes deep{30%,70%{transform:translateY(.12em) scale(1.1,1.32);-webkit-text-stroke:.03em currentColor}}
@@ -76,3 +76,4 @@ tbody tr{transition:background .2s}tbody tr:hover{background:#22221f}
 p.go{margin:14px auto 0;text-align:center}
 @media(max-width:760px){.row{grid-template-columns:86px 1fr 58px}.track{grid-row:auto;grid-column:auto}.stage{height:376px}#mic{top:88px}}
 .sec{font-size:clamp(20px,2.6vw,28px);font-weight:600;margin-top:18px}.row .track i{transition:box-shadow .35s}
+nav .get{max-width:130px;overflow:hidden;white-space:nowrap;transition:background .2s,opacity .25s,max-width .35s,padding .35s,margin .35s,visibility .35s}.js nav:not(.on) .get{max-width:0;padding-left:0;padding-right:0;margin-left:-30px;opacity:0;visibility:hidden}
