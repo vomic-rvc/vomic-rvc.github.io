@@ -55,23 +55,23 @@ function hero(t){const[x,W]=fit(cv),mh=micEl.clientHeight;x.translate(0,micEl.of
 function pose(t,spin=1){micEl.style.transform=`translateX(-50%) translate(${(g3.x*.55).toFixed(1)}px,${(g3.y*.55).toFixed(1)}px) rotate(${(tilt*7+g3.x*.2).toFixed(2)}deg) scale(${((1-g3.y*.0022)*spin).toFixed(3)},${(1+g3.y*.0032).toFixed(3)})`;
  $('lv').setAttribute('transform',`translate(${(t*.05)%120} ${376-26-last*300})`)}
 
-// the new voice falls into the page like a drop into water: rings cross the whole screen and everything they reach sways
+// the new voice bursts out of the microphone: bars of sound open to both sides of the screen and everything they pass sways like water
 const LAM=135;let pond=null;
-const wave=(dx,dy)=>{if(!pond)return[0,0,0];const r=Math.hypot(dx,dy)||1,d=pond.R-r,a=pond.t,jolt=5*Math.exp(-a*6)*pond.k;let v=0;if(d>0)v=Math.sin(d/LAM*Math.PI*2)*Math.exp(-d/(LAM*1.9))*cl(d/26)*pond.k*pond.A/(1+r/1500);return[dx/r*v+jolt*Math.sin(a*83),dy/r*v+jolt*Math.cos(a*71),v]};
+const wave=(dx,dy)=>{if(!pond)return[0,0,0];const r=Math.abs(dx),d=pond.R-r,a=pond.t,jolt=5*Math.exp(-a*6)*pond.k;let v=0;if(d>0)v=Math.sin(d/LAM*Math.PI*2)*Math.exp(-d/(LAM*1.9))*cl(d/26)*pond.k*pond.A/(1+r/1500);return[Math.sign(dx)*v*.35+jolt*Math.sin(a*83),v+jolt*Math.cos(a*71),v]};
 function drop(){if(still||pond)return;const vw=innerWidth,vh=innerHeight,m=()=>{const b=st.getBoundingClientRect();return[b.left+b.width/2,b.top+micEl.clientHeight*.36]},[mx,my]=m(),seen=b=>b.width&&b.bottom>-60&&b.top<vh+60;
  const box=all('nav .w>*,h1>span,header .b,#go,main video,main canvas,main button,main .b,.big,.track').filter(e=>seen(e.getBoundingClientRect())),wrapped=[],SKIP='nav,h1,button,.b,.stage,.big,svg,script,style';
  for(const root of all('header,main')){const it=document.createTreeWalker(root,4),nodes=[];while(it.nextNode()){const n=it.currentNode,p=n.parentElement;if(n.data.trim()&&!p.closest(SKIP)&&seen(p.getBoundingClientRect()))nodes.push(n)}
   for(const n of nodes){const f=document.createDocumentFragment(),parts=n.data.split(/(\s+)/).filter(Boolean),l=parts.length-1,own=[];parts.forEach((w,i)=>{if(!w.trim()||(i===0&&n.previousSibling)||(i===l&&n.nextSibling)){f.append(w);return}const e=document.createElement('span');e.style.display='inline-block';e.textContent=w;own.push(e);f.append(e)});const kids=[...f.childNodes];n.replaceWith(f);wrapped.push([n,kids]);box.push(...own)}}
  const y0=scrollY,items=box.map(e=>{const b=e.getBoundingClientRect();return{e,x:b.left+b.width/2-mx,y:b.top+b.height/2-my}});
- const c=document.createElement('canvas');c.id='drop';c.setAttribute('aria-hidden','true');c.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50';document.body.append(c);
- const far=Math.max(Math.hypot(mx,my),Math.hypot(vw-mx,my),Math.hypot(mx,vh-my),Math.hypot(vw-mx,vh-my))+LAM,V=Math.max(620,far/1.25),END=far/V+1.15,t0=performance.now(),spray=Array.from({length:16},(_,i)=>({a:-Math.PI*(.12+.76*i/15),v:260+((i*7)%5)*75,s:2+(i*5)%4*1.1}));
+ const c=document.createElement('canvas');c.id='drop';c.setAttribute('aria-hidden','true');c.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1';document.body.append(c);
+ const far=Math.max(mx,vw-mx)+LAM,V=Math.max(330,far/1.2),END=far/V+1.15,t0=performance.now();
  pond={R:0,t:0,k:1,A:vw<700?13:20};try{navigator.vibrate?.([22,45,14])}catch{}
  const step=()=>{const a=(performance.now()-t0)/1000;if(a>=END){for(const{e}of items)e.style.translate=e.style.rotate=e.style.scale='';for(const[n,k]of wrapped)if(k[0].isConnected){k[0].before(n);k.forEach(q=>q.remove())}c.remove();pond=null;return}
   pond.t=a;pond.R=V*a;pond.k=1-smooth(cl((a-END+.8)/.8));
   for(const{e,x,y}of items){const[p,q,v]=wave(x,y);e.style.translate=`${p.toFixed(2)}px ${q.toFixed(2)}px`;e.style.rotate=`${(v*.16*(x<0?-1:1)).toFixed(2)}deg`;e.style.scale=(1+v*.006).toFixed(4)}
   const[g]=fit(c),[ox,oy]=m();
-  for(let i=0;i<6;i++){const R=pond.R-i*LAM*.5;if(R<=2)continue;const o=Math.exp(-i*.42)*(1-cl(R/far))**.55*cl(R/40);g.strokeStyle='#f4f2eb';for(const[w,q]of[[26,.05],[11,.1],[i?1.4:2.6,.75]]){g.lineWidth=w;g.globalAlpha=o*q;g.beginPath();g.arc(ox,oy,R,0,7);g.stroke()}}
-  g.fillStyle='#f4f2eb';if(a<1)for(const d of spray){const x=ox+Math.cos(d.a)*d.v*a,y=oy+Math.sin(d.a)*d.v*a+620*a*a;g.globalAlpha=cl((1-a)*1.6);g.beginPath();g.ellipse(x,y,d.s*(1-a*.4),d.s*(1.25-a*.3),0,0,7);g.fill()}
+  g.fillStyle='#f4f2eb';const gap=vw<700?10:13,tall=Math.min(innerHeight*.62,vw<700?330:470);
+  for(let i=1;i*gap<Math.min(pond.R,far);i++){const r=i*gap,d=pond.R-r,env=cl(d/40)*Math.exp(-d/(LAM*2.1))*(.35+.65*Math.cos(d/LAM*Math.PI)**2)*pond.k*(1-.45*r/far),say=.42+.34*Math.sin(i*1.9)+.24*Math.sin(i*.73+a*9),h=tall*env*Math.abs(say);if(h<3)continue;g.globalAlpha=Math.min(.95,.22+env*.9)*cl(h/14);for(const q of[-1,1]){g.beginPath();g.roundRect(ox+q*r-2.2,oy-h/2,4.4,h,2.2);g.fill()}}
   requestAnimationFrame(step)};step()}
 
 // the button: one voice turns into another, word by word, as it is heard
