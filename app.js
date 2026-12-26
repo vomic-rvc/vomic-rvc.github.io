@@ -55,7 +55,7 @@ function hero(t){const[x,W]=fit(cv),mh=micEl.clientHeight;x.translate(0,micEl.of
 function pose(t,spin=1){micEl.style.transform=`translateX(-50%) translate(${(g3.x*.55).toFixed(1)}px,${(g3.y*.55).toFixed(1)}px) rotate(${(tilt*7+g3.x*.2).toFixed(2)}deg) scale(${((1-g3.y*.0022)*spin).toFixed(3)},${(1+g3.y*.0032).toFixed(3)})`;
  $('lv').setAttribute('transform',`translate(${(t*.05)%120} ${376-26-last*300})`)}
 
-// the new voice bursts out of the microphone: bars of sound open to both sides of the screen and everything they pass sways like water
+// the new voice bursts out of the microphone: thin strips of sound run to both sides of the screen and everything they pass sways like water
 const LAM=135;let pond=null;
 const wave=(dx,dy)=>{if(!pond)return[0,0,0];const r=Math.abs(dx),d=pond.R-r,a=pond.t,jolt=5*Math.exp(-a*6)*pond.k;let v=0;if(d>0)v=Math.sin(d/LAM*Math.PI*2)*Math.exp(-d/(LAM*1.9))*cl(d/26)*pond.k*pond.A/(1+r/1500);return[Math.sign(dx)*v*.35+jolt*Math.sin(a*83),v+jolt*Math.cos(a*71),v]};
 function drop(){if(still||pond)return;const vw=innerWidth,vh=innerHeight,m=()=>{const b=st.getBoundingClientRect();return[b.left+b.width/2,b.top+micEl.clientHeight*.36]},[mx,my]=m(),seen=b=>b.width&&b.bottom>-60&&b.top<vh+60;
@@ -70,8 +70,8 @@ function drop(){if(still||pond)return;const vw=innerWidth,vh=innerHeight,m=()=>{
   pond.t=a;pond.R=V*a;pond.k=1-smooth(cl((a-END+.8)/.8));
   for(const{e,x,y}of items){const[p,q,v]=wave(x,y);e.style.translate=`${p.toFixed(2)}px ${q.toFixed(2)}px`;e.style.rotate=`${(v*.16*(x<0?-1:1)).toFixed(2)}deg`;e.style.scale=(1+v*.006).toFixed(4)}
   const[g]=fit(c),[ox,oy]=m();
-  g.fillStyle='#f4f2eb';const gap=vw<700?10:13,tall=Math.min(innerHeight*.62,vw<700?330:470);
-  for(let i=1;i*gap<Math.min(pond.R,far);i++){const r=i*gap,d=pond.R-r,env=cl(d/40)*Math.exp(-d/(LAM*2.1))*(.35+.65*Math.cos(d/LAM*Math.PI)**2)*pond.k*(1-.45*r/far),say=.42+.34*Math.sin(i*1.9)+.24*Math.sin(i*.73+a*9),h=tall*env*Math.abs(say);if(h<3)continue;g.globalAlpha=Math.min(.95,.22+env*.9)*cl(h/14);for(const q of[-1,1]){g.beginPath();g.roundRect(ox+q*r-2.2,oy-h/2,4.4,h,2.2);g.fill()}}
+  const lap=vw<700?46:68;for(let i=0;i<7;i++){const R=pond.R-i*lap;if(R<=4)continue;const h=Math.min(innerHeight*.9,micEl.clientHeight*.55+R*.95),bow=h*.075,o=Math.exp(-i*.36)*(1-cl(R/far))**.5*cl(R/50);if(o<.01)continue;const f=g.createLinearGradient(0,oy-h/2,0,oy+h/2);f.addColorStop(0,'#f4f2eb00');f.addColorStop(.3,'#f4f2eb');f.addColorStop(.7,'#f4f2eb');f.addColorStop(1,'#f4f2eb00');g.strokeStyle=f;
+   for(const q of[-1,1])for(const[w,k]of[[26,.05],[11,.1],[i?1.6:2.8,.85]]){const x=ox+q*R;g.lineWidth=w;g.globalAlpha=o*k;g.beginPath();g.moveTo(x-q*bow,oy-h/2);g.quadraticCurveTo(x+q*bow,oy,x-q*bow,oy+h/2);g.stroke()}}
   requestAnimationFrame(step)};step()}
 
 // the button: one voice turns into another, word by word, as it is heard
