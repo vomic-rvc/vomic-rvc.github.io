@@ -90,3 +90,19 @@ nav .get{max-width:130px;overflow:hidden;white-space:nowrap;transition:backgroun
 .low{margin-top:34px;color:var(--dim);font-size:18px}.low b{display:block;color:#f4f2eb;font-size:clamp(52px,8vw,84px);line-height:1.05;letter-spacing:-.03em;margin-bottom:8px}.bt td .tag{margin-left:12px}@media(max-width:760px){.bt td .tag{margin-left:0;margin-top:6px}}
 #benchmark .note.date{margin-top:10px}
 .heard h3{margin-bottom:4px}.heard small{display:block;color:var(--dim);font-size:15px;margin-bottom:14px}
+.wait body{visibility:hidden}
+#lang{appearance:none;-webkit-appearance:none;background:none;border:0;color:var(--dim);font:inherit;padding:6px 2px;cursor:pointer;text-align:center;field-sizing:content;max-width:110px}#lang:hover{color:var(--ink)}#lang option{background:#22221f;color:#f4f2eb}
+/* longer words than in English */
+html:not([lang=en]) h1{font-size:clamp(35px,7.6vw,78px)}html:not([lang=en]) .row{grid-template-columns:minmax(110px,max-content) 1fr 78px}html:not([lang=en]) .take{grid-template-columns:44px 110px 1fr max-content}html:not([lang=en]) nav .get{max-width:220px}html:not([lang=en]).js nav:not(.on) .get{max-width:0}
+:lang(zh) h1,:lang(zh) h2,:lang(ja) h1,:lang(ja) h2{letter-spacing:0;line-height:1.25}:lang(ja) p,:lang(ja) h2{word-break:auto-phrase}
+@media(max-width:760px){html:not([lang=en]) .row{grid-template-columns:1fr auto auto}html:not([lang=en]) .take{grid-template-columns:44px auto 1fr}}
+.hear b,.bt td:first-child,.bt th:first-child{white-space:nowrap}
+@media(max-width:420px){:lang(ru) .pick button{font-size:13px;padding:9px 2px}:lang(ja) .bt th:first-child{font-size:11px;letter-spacing:-.04em;padding-right:0}html:not([lang=en]) nav .w{gap:14px}html:not([lang=en]) nav .b{padding:6px 12px;font-size:13px}html:not([lang=en]).js nav:not(.on) .get{padding-left:0;padding-right:0;margin-inline-start:-14px;margin-inline-end:0}:lang(ja) h2{font-size:clamp(26px,8vw,34px)}}
+/* right to left */
+[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3{letter-spacing:0!important;line-height:1.3}[dir=rtl] nav .logo,[dir=rtl] footer span{margin-right:0;margin-left:auto}[dir=rtl] nav:not(.on) .get{margin-left:0;margin-right:-30px}
+[dir=rtl] th,[dir=rtl] td,[dir=rtl] .bt caption,[dir=rtl] .f button{text-align:right}[dir=rtl] .t th,[dir=rtl] .t td{padding-right:0;padding-left:18px}[dir=rtl] .bt th:first-child{padding-right:0;padding-left:20px}
+[dir=rtl] .big{direction:ltr;text-align:right}[dir=rtl] .row b,[dir=rtl] .bt td b,[dir=rtl] .low b,[dir=rtl] .hear b,[dir=rtl] .take p b{direction:ltr;unicode-bidi:isolate}[dir=rtl] .low b{text-align:right}
+[dir=rtl] .track i,[dir=rtl] .path li:after{transform-origin:100% 0}[dir=rtl] #flow{transform:scaleX(-1)}[dir=rtl] #flow.rv:not(.in){transform:scaleX(-1) translateY(34px)}[dir=rtl] .grp small{margin-left:0;margin-right:.5em}[dir=rtl] .hear b{margin-left:0;margin-right:.3em}
+[dir=rtl] .bt td small,[dir=rtl] .bt td .tag{margin-left:0;margin-right:14px}[dir=rtl] .langs summary::after{margin-right:0;margin-left:6px}[dir=rtl] .dl div:hover{padding-left:0;padding-right:10px}[dir=rtl] .take canvas,[dir=rtl] .pan,[dir=rtl] .stage{direction:ltr}[dir=rtl] .langs summary:lang(en){direction:rtl}
+[dir=rtl] .fx button{direction:ltr}[dir=rtl] #morph i{direction:ltr}[dir=rtl] #morph em{direction:rtl;unicode-bidi:isolate}[dir=rtl] .saybox[dir=ltr]{text-align:left}
+@media(max-width:760px){[dir=rtl] .t th,[dir=rtl] .t td{padding-left:10px}[dir=rtl] .bt td small,[dir=rtl] .bt td .tag{margin-right:0}[dir=rtl] .dl div:hover{padding-right:0}}
