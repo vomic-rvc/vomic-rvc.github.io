@@ -148,9 +148,9 @@ const mo=$('morph'),mb=mo.firstElementChild,FACES=[['',''],['Georgia,serif','ita
 // the real word stays in place unseen and holds the line; a copy on top changes its face
 const mi=document.createElement('i'),mk=document.createElement('u'),mc=document.createElement('em');mi.setAttribute('aria-hidden','true');mc.textContent=mb.textContent;mi.append(mk,mc);mo.append(mi);
 const face=(n,soft=1)=>{fc=n;const c=mc.style,px=mb.offsetWidth;c.fontFamily=c.fontStyle=c.fontWeight=c.marginLeft=c.transform='';mi.style.top=0;const base=mk.offsetTop,[a,b]=FACES[n];c.fontFamily=a;c.fontStyle=/italic/.test(b)?'italic':'';c.fontWeight=b.replace('italic ','');const w=mc.offsetWidth,s=n?Math.min(1.25,px/w):1;mi.style.top=base-mk.offsetTop+'px';c.marginLeft=(px-w)/2+'px';c.transform=`scale(${s})`;mo.classList.add('on');
- if(!still&&soft)mc.animate([{transform:`scale(${s*1.1},${s*.55}) skewX(-22deg)`,opacity:.4},{transform:`scale(${s*.97},${s*1.12}) skewX(7deg)`,opacity:1,offset:.55},{transform:`scale(${s})`,opacity:1}],{duration:380,easing:'ease-out'})};
+ if(!still&&soft)mc.animate([{transform:`scale(${s*1.1},${s*.55}) skewX(-22deg)`,opacity:.4},{transform:`scale(${s*.97},${s*1.12}) skewX(7deg)`,opacity:1,offset:.55},{transform:`scale(${s})`,opacity:1}],{duration:300,easing:'ease-out'})};
 mo.onclick=()=>face((fc+1)%FACES.length);let quick=0;mo.addEventListener('pointerenter',()=>{if(still)return;clearInterval(quick);quick=setInterval(()=>face((fc+1)%FACES.length),260)});mo.addEventListener('pointerleave',()=>clearInterval(quick));
-if(!still)setTimeout(()=>{face(1);setInterval(()=>{if(scrollY<innerHeight)face((fc+1)%FACES.length)},2300)},3600);
+if(!still)setTimeout(()=>{face(1);setInterval(()=>{if(scrollY<innerHeight)face((fc+1)%FACES.length)},1300)},2000);
 
 // 8 effects that act out their name
 const fxs=all('.fx button'),act2=b=>{b.classList.remove('go');b.getBoundingClientRect();b.classList.add('go');clearTimeout(b.t);b.t=setTimeout(()=>b.classList.remove('go'),2300)};fxs.forEach(b=>{b.onclick=()=>act2(b);b.addEventListener('pointerenter',e=>e.pointerType==='mouse'&&act2(b))});
