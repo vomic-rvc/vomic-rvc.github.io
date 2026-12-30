@@ -22,7 +22,15 @@ if(I){document.title=T(document.title);all('meta[name=description],meta[property
  const nm0=$('name');nm0.setAttribute('aria-label',I.by);nm0.replaceChildren(...(rtl?I.by.split(/( )/):[...I.by]).map(c=>{if(c===' ')return'\u00a0';const s=document.createElement('span');s.setAttribute('aria-hidden','true');s.textContent=c;return s}));
  all('a[href$="#readme"]').forEach(a=>a.href=a.href.replace('#readme',`/blob/main/docs/readme/README.${LANG}.md`))}
 document.documentElement.classList.remove('wait');
-const pickL=$('lang');pickL.value=window.LANG||'en';pickL.onchange=()=>{try{localStorage.setItem('lang',pickL.value)}catch{}const u=new URL(location);u.searchParams.delete('lang');history.replaceState(null,'',u);location.reload()};
+// the language menu: click, arrow keys, Home, End, Escape or a first letter
+{const box=$('lang'),b=box.firstElementChild,m=b.nextElementSibling,os=[...m.children],now=os.find(o=>o.dataset.v===(window.LANG||'en'))||os[0];now.setAttribute('aria-selected','true');b.querySelector('span').textContent=now.textContent;
+const show=(v,back)=>{box.classList.toggle('open',v);b.setAttribute('aria-expanded',v);if(v)now.focus({preventScroll:true});else if(back)b.focus({preventScroll:true})};
+b.onclick=()=>show(!box.classList.contains('open'));
+os.forEach(o=>o.onclick=()=>{if(o===now)return show(false,true);try{localStorage.setItem('lang',o.dataset.v)}catch{}const u=new URL(location);u.searchParams.delete('lang');history.replaceState(null,'',u);location.reload()});
+box.addEventListener('keydown',e=>{const open=box.classList.contains('open'),i=os.indexOf(document.activeElement),n=os.length;if(!open){if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();show(true)}return}
+let j=e.key==='ArrowDown'?(i+1)%n:e.key==='ArrowUp'?(i+n-1)%n:e.key==='Home'?0:e.key==='End'?n-1:e.key.length===1&&e.key!==' '?os.findIndex((o,k)=>k!==i&&o.textContent.toLowerCase().startsWith(e.key.toLowerCase())):-1;
+if(e.key==='Escape'){e.preventDefault();show(false,true)}else if(j>=0){e.preventDefault();os[j].focus()}});
+box.addEventListener('focusout',e=>{if(e.relatedTarget&&!box.contains(e.relatedTarget))show(false)});addEventListener('pointerdown',e=>{if(!box.contains(e.target))show(false)})}
 
 // runs draw(t) only while the element is on screen
 const live=(el,draw)=>{if(still){draw(1200);addEventListener('resize',()=>draw(1200));return}let on=false,id=0;const f=t=>{if(!on)return;draw(t);id=requestAnimationFrame(f)};new IntersectionObserver(e=>{const v=e[e.length-1].isIntersecting;if(v===on)return;on=v;cancelAnimationFrame(id);if(on)id=requestAnimationFrame(f)}).observe(el)};
